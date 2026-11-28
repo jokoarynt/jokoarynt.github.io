@@ -1,4 +1,56 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>ASCII COLLECTIONS</title><script> window.addEventListener('DOMContentLoaded', () => { const preEl = document.querySelector('pre'); if (!preEl) return; const steams = ['((', '(', ')', '))', ')))']; const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)'); let oldSteam = ''; let timeout = null; function steamRises() { if (motionQuery.matches) return; let randomSteam = oldSteam; while (randomSteam === oldSteam) { randomSteam = steams[Math.floor(Math.random() * steams.length)]; } oldSteam = randomSteam; const pad = Math.random() < 0.5 ? 2 : 3; const steamLine = ' '.repeat(4) + randomSteam.padStart(pad); const lines = preEl.textContent.split('\n'); for (let i = 0; i < 3; i++) { lines[i] = lines[i + 1]; } lines[3] = steamLine; preEl.textContent = lines.join('\n'); timeout = setTimeout(steamRises, 750); } motionQuery.addEventListener('change', () => { clearTimeout(timeout); if (!motionQuery.matches) steamRises(); }); steamRises(); }); </script></head><body><span id="tea"><pre role="img" aria-label="An ascii art image of a teacup, with an animation of steam rising up from it.">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="icon" href="img/logo.png">
+    <title>ASCII COLLECTIONS</title>
+    <style>
+        pre {margin-bottom: 50px !important;}
+    </style>
+</head>
+<body>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const preEl = document.querySelector('pre');
+            if (!preEl) return;
+
+            const steams = ['((', '(', ')', '))', ')))'];
+            const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let oldSteam = '';
+            let timeout = null;
+
+            function steamRises() {
+                if (motionQuery.matches) return;
+
+                let randomSteam = oldSteam;
+                while (randomSteam === oldSteam) {
+                    randomSteam = steams[Math.floor(Math.random() * steams.length)];
+                }
+                oldSteam = randomSteam;
+
+                const pad = Math.random() < 0.5 ? 2 : 3;
+                const steamLine = ' '.repeat(4) + randomSteam.padStart(pad);
+                const lines = preEl.textContent.split('\n');
+
+                for (let i = 0; i < 3; i++) {
+                    lines[i] = lines[i + 1];
+                }
+                lines[3] = steamLine;
+
+                preEl.textContent = lines.join('\n');
+                timeout = setTimeout(steamRises, 750);
+            }
+
+            motionQuery.addEventListener('change', () => {
+                clearTimeout(timeout);
+                if (!motionQuery.matches) steamRises();
+            });
+
+            steamRises();
+        });
+    </script>
+    <pre id="tea">
    (((
      ((
        (
@@ -7,5 +59,197 @@
 ( |`---'|
  \|     |
  : .___, :
-  `-----'
-</pre></span></body></html>
+  `-----' Hot coffee
+    </pre>
+    <pre>
+            \_/                    \\
+          --(_)--                 < "_)
+            / \     .--.-.--.     / /
+                        V        /#/
+                  ______________/(/
+    )\      _,--,/           .-/#/\
+    "\"-._.oo ' /             \)/_\\
+      "-.___. ./____________________\
+           \__  | (  )  |__|  |__| |
+           ,-,\_|_|__|_____________|__,-,
+           | |________________________| |
+           L L________________________J J
+_.'._.'._.'T T________________________P P_.'._.'._.'._
+            \ \______________________/ /
+'._.'._.'._.'._\ \____________________/ /'._.'._.'._.'
+              ","-.______________.-","
+                "-._""--------""_.-"    Noah's Ark
+                    ""--------""
+    </pre>
+    <pre>
+         \)       /\__/\       (/ 
+       _.-:-._   (<|><|>)   _.-:-._
+   _.-'  / \  '-._'(VV)'_.-'  / \  '-._
+.-'     /   \    .      .    /   \     '-.
+ '-.   /     \   .      .   /     \   .-'
+    \ /  _.._ \  .\    /.  / _.._  \ / 
+    |/.-`    `.\'  '))'  '/.'    '-.\|
+               '   ((     '
+                    ))  Cat-bat? Erm...
+                   "
+    </pre>
+     <pre>
+                   __..-----')
+         ,.--._ .-'_..--...-'
+        '-"'. _/_ /  ..--''""'-.
+        _.--""...:._:(_ ..:"::. \
+     .-' ..::--""_(##)#)"':. \ \)    \ _|_ /
+    /_:-:'/  :__(##)##)    ): )   '-./'   '\.-'
+    "  / |  :' :/""\///)  /:.'    --(       )--
+      / :( :( :(   (#//)  "       .-'\.___./'-.
+     / :/|\ :\_:\   \#//\            /  |  \
+     |:/ | ""--':\   (#//)              '
+     \/  \ :|  \ :\  (#//)
+          \:\   '.':. \#//\
+           ':|    "--'(#///)
+                      (#///)
+                      (#///)
+                       \#///\
+                       (##///)
+                       (##///)
+                       (##///)
+                       (##///)     Desert island
+                        \##///\
+                        (###///)
+                        (###////)__...----....___
+                        (#/::'''                 ""--.._
+                   __..-'''                             "-._
+          __...--""                                         '._
+_____..--"""                                                     "-.._______
+  (_ ""---....___                                          ___...--"" _)
+  """--...   __"""""----.......__________.......-----""""      --"""
+               """"  ---.....                    ___....----
+    </pre>
+    <pre>
+             _    __   __   _         __     _|_
+   .-""-/   (o)    \\ (()) /| ()()  ."__".  / | T
+  /     '   /\\    |\\ "" /|| Y--T / T__) \ \\|
+-||====\/  /__\\   | \\  / || |_.  | |\\  |  '|,
+  \    || /    \\  |  \\/  || | '  \ J \\ /   |\\
+   '-..-'/\     /\ /\  V   /\ L--J  ".__."  L | /
+                               _       __    "|"__            _
+                              (o)    ."  ".   ." _". ,|,  ,|, V  ()    () ()()
+                              /\\   / T // \ / // T \ ||  ||  \/ \\    \/ Y--T
+   "GAMERS ARCHIVE"          /__\\  | |//  | | ||   | ||==||- ||  \\   /  |_.
+                            /    \\ \ J__) / \ \\_. / ||  ||  ||   \\ /   | '
+                           /\     /\ ".__."   ".__."  /\  /\  /\    \/    L--J
+                                                                    ()
+    </pre>
+    <pre>
+                          _,..,_
+                         /::::::\
+                        /::::::::\
+                       /::::/\::::\
+                      /::::/  \::::\
+                     /::::/    \::::\
+                    /::::/      \::::\
+                   /::::/        \::::\
+                  /::::/          \::::\
+                 /::::/            \::::\
+                /::::/              \::::\
+               /::::/WW/ww/          \::::\
+              /::::/ _0000ooo,        \::::\
+             /::::/ C0000000000000000o \::::\
+            /::::/     V00000000000000  \::::\
+           /::::/        000000000000000o\::::\
+          /::::/         V000V""""000V"00 \::::\
+         /::::/         A0  VA   oAV    00 \::::\
+        /::::/         AV    "0oAV"         \::::\
+       /::::/        oAV      o0"Vo          \::::\
+      |::::/__________________________________\::::|
+      \::::::::::::::::::::::::::::::::::::::::::::/
+       '-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;-'
+                          |:.  |
+                          |:.  |   Warning, Moose!
+                          |:.  |   Se upp, älg!
+                          |:.  |
+                          |:.  |
+    </pre>
+    <pre>
+                           .ee._
+                  ,       /$$$$$$e.
+                   '.    /$$.$'$$$$$.
+                     \   |$/$$$$$$$$$\
+                ""--._|_ |/$'$$$$$$\"*'
+          .ee.   .-" .  ""*$$$$$$)"-'
+         /$$$$ee/ //\|'-/""V"\"**'
+         |$$$$$/|/ ' e$*-    _\ \"-.
+         /$$$$$|"   $$.-   ."\'\ \  '.
+         |$$$$$|\ (_$/  / /.-"\ \ ),  \
+          \$A/\|"-_"' -"  '\   \ |/    \
+              /-"" "        \-"| /      \
+           .-"""""-          | ||        \
+        .-"                  |_|/         \
+      .'     _.$$$.          |/ /        . \
+     /   .e$$$$$$$$)         | /         | \
+     | .e$$$$$$$$$$/     .-._/ |         |  \
+     \ \$$***$$/  )      \  /  /         /  \
+      \ '*(  \/ ."__      \/ ,"/        /   |
+      /"-._)    ""  \   .-"." /         /   |
+     /  -"/__.   --./--".-"   |        /    |
+     |      /../\  )--""      |.  ,   /     /
+     \      ""/| "-" ,        /\ /||\/      /
+      "-.__.-" |     |         |\|  /-,     /
+               /     |         \      )     /   /|
+               |     |,        \ . --"|    /   / /
+               /     \\         '.'-."     /  / /
+               ||     \\          ""      / .' /_
+               |\ .     \        .       /."  ".'
+               |/\ \ .   \  .    /    .  / _.-'
+MUTTLEY!!!     ' \ \ |\,    |,  /|/| /|,/__,7
+                  \|\|\\\   |\|/ | |/ "V
+                 .-',' \ '-.\ V  / V
+                 >-. "-.\  |"   /_..--.
+                 ( /".     |       .-._)
+                  V       _A     "-.  \
+                   "---"""  ".     )_."
+                              '-.."
+    </pre>
+    <pre>
+     __    __        __          __    __        __          __    __
+    (//    \\)    __(//   __    (//    \\)    __(//   __    (//    \\)  
+    /"      / __  \\)"    \\)_  /"      / __  \\)"    \\)_  /"      / __
+  '|-..__..-''\_''-.\__..-''  '|-..__..-''\_''-.\__..-''  '|-..__..-''\
+  (\\  \_    _(\\      _/     (\\  \_    _(\\      _/     (\\  \_    //)
+   ""  (\\  //)""     //)      ""  (\\  //)""     //)      ""  (\\   ""
+        ""  ""        ""            ""  ""        ""            ""
+    </pre>
+    <pre>
+ :::,
+ '::::'._
+   '.    '.                        __.,,.
+     '.    '.                _..-'''':::"
+       \     \,.--""""--.,-''      _:'
+   /\   \  .               .    .-'
+  /  \   \                   ':'
+ /    \  :                     :
+/      \:                       :
+\       :                       :
+ \      :      ,--,         ,-,  :
+  \    :      |(_) |       |() | :
+   \   :     __'--'   __    '-'_  :
+    \  :    /  \      \/      / \ :
+     \  :  (    )             \_/ :
+  .-'' . :  \__/   '--''--'      :
+  \  . .-:'.                   .:
+   \' :| /  '-.__      ___...-' :
+    \::|:        ''''''          '.
+ .,:::'/  :                       '.
+  \::\:   :                         '._
+   \::    :     /             '-._     '.
+    \:    :    /              .   :-._ :-'
+     :    :   /               :   :   ''
+     :   .'   )'.             :   :
+      :  :  .'   '.          :   :
+      : '..'      :      _.' _.:
+       '._        :..---'\'''  _)
+          '':---''_)      '-'-'
+             '-'-'  PIKACHU!
+    </pre>
+</body>
+</html>
